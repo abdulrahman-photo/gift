@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>إهداء</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; min-height: 100%; }
+  body { background: #fdf6ec; font-family: Tahoma, Arial, sans-serif;
+         display: flex; align-items: center; justify-content: center; padding: 20px; }
+  #card { width: 100%; max-width: 600px; padding: 32px 22px; background: #fff;
+          border: 3px double #c9a227; border-radius: 18px; text-align: center;
+          box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+  .title { font-size: 30px; color: #c9a227; font-weight: bold; margin-bottom: 16px; }
+  .to { font-size: 22px; color: #b03a2e; font-weight: bold; line-height: 1.9; margin-bottom: 20px; }
+  p { font-size: 19px; line-height: 2; color: #555; margin: 10px 0; min-height: 40px; }
+</style>
+</head>
+<body>
+  <div id="card">
+    <div class="title">❤️ إهداء ❤️</div>
+    <div class="to">إلى: شخصي الغالي ❤️<br>To My Dearest Person ❤</div>
+    <p id="ar" dir="rtl"></p>
+    <p id="en" dir="ltr"></p>
+  </div>
+<script>
+  const arText = "إلى شخص عزيز، لك من القلب محبة لا تشبه أحدًا، دمت بخير وسعادة دائمًا.";
+  const enText = "To someone special, you hold a special place in my heart. Wishing you endless happiness. ❤️";
+  function typeText(id, text, done) {
+    const el = document.getElementById(id);
+    let i = 0;
+    (function step() {
+      if (i < text.length) { el.textContent += text.charAt(i++); setTimeout(step, 50); }
+      else if (done) done();
+    })();
+  }
+  typeText("ar", arText, function () { typeText("en", enText); });
+</script>
+</body>
+</html>
